@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bushra Maryam — AI & Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@300;400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0c0c0e;--bg2:#111114;--bg3:#18181c;
+  --border:#222228;--border2:#2e2e38;
+  --text:#e8e8f0;--muted:#555566;--muted2:#888899;
+  --green:#7fff6e;--red:#ff4444;--blue:#4488ff;--orange:#ff8c42;
+  --mono:"JetBrains Mono",monospace;
+  --display:"Bebas Neue",sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--mono);font-weight:300;overflow-x:hidden;min-height:100vh;cursor:none}
+body::after{content:"";position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox=%270 0 200 200%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%274%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27 opacity=%270.035%27/%3E%3C/svg%3E");pointer-events:none;z-index:9990;opacity:.7}
+#cur{width:10px;height:10px;background:var(--green);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen}
+#cur-ring{width:36px;height:36px;border:1px solid rgba(127,255,110,.5);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .25s,height .25s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;border-bottom:1px solid var(--border);background:rgba(12,12,14,.94);backdrop-filter:blur(16px)}
+.nav-logo{font-family:var(--display);font-size:1.4rem;letter-spacing:.08em;color:var(--text);text-decoration:none;cursor:none}
+.nav-logo span{color:var(--green)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);text-decoration:none;transition:color .2s;cursor:none;padding:.3rem 0;position:relative}
+.nav-links a::after{content:"";position:absolute;bottom:-2px;left:0;right:0;height:1px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-hire{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;background:var(--green);color:#000;padding:.5rem 1.2rem;text-decoration:none;font-weight:700;cursor:none;transition:background .2s}
+.nav-hire:hover{background:#fff}
+
+/* PAGE SYSTEM */
+.page{display:none;min-height:calc(100vh - 64px);padding-top:64px;animation:fadeIn .4s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SHARED */
+.section-label{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.section-label::before{content:"";width:28px;height:1px;background:var(--green)}
+.page-title{font-family:var(--display);font-size:clamp(3rem,7vw,6rem);letter-spacing:.04em;line-height:.9;margin-bottom:1.5rem}
+.page-title em{color:var(--green);font-style:normal}
+.tag{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--border2);color:var(--muted2);padding:.25rem .7rem;display:inline-block;transition:all .15s}
+.tag:hover,.tag.lit{border-color:var(--green);color:var(--green);background:rgba(127,255,110,.05)}
+.btn{font-family:var(--mono);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;padding:.85rem 2rem;cursor:none;text-decoration:none;transition:all .2s;display:inline-block}
+.btn-fill{background:var(--green);color:#000;font-weight:700;border:1px solid var(--green)}
+.btn-fill:hover{background:#fff;border-color:#fff}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border2)}
+.btn-outline:hover{border-color:var(--green);color:var(--green)}
+
+/* HOME */
+.home-grid{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 64px)}
+.home-left{padding:5rem 4rem;border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:center}
+.home-right{padding:5rem 4rem;display:flex;flex-direction:column;justify-content:space-between}
+.home-eyebrow{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--green);margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}
+.home-eyebrow::before{content:"";width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+.home-name{font-family:var(--display);font-size:clamp(4rem,9vw,8rem);letter-spacing:.04em;line-height:.88;margin-bottom:1rem}
+.home-name .g{color:var(--green)}
+.home-role{font-family:var(--serif);font-size:1.15rem;font-style:italic;color:var(--muted2);margin-bottom:2.5rem;line-height:1.5}
+.home-desc{font-size:.82rem;line-height:1.95;color:var(--muted2);max-width:460px;margin-bottom:3rem}
+.home-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);border:1px solid var(--border);margin-bottom:2rem}
+.stat-box{background:var(--bg2);padding:2rem;transition:background .2s}
+.stat-box:hover{background:var(--bg3)}
+.stat-n{font-family:var(--display);font-size:3.5rem;letter-spacing:.05em;color:var(--text);line-height:1}
+.stat-n span{color:var(--green)}
+.stat-l{font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:.4rem}
+.home-skills{display:flex;flex-wrap:wrap;gap:.5rem}
+.ticker{border-top:1px solid var(--border);padding:.9rem 3rem;overflow:hidden;white-space:nowrap;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.ticker-inner{display:inline-block;animation:ticker 28s linear infinite}
+
+/* ABOUT */
+.about-hero{padding:5rem 4rem 4rem;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:end}
+.about-body{padding:4rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.about-para{font-size:.88rem;line-height:1.95;color:var(--muted2);margin-bottom:1.5rem}
+.about-para strong{color:var(--text);font-weight:500}
+.about-para em{color:var(--green);font-style:italic}
+.about-links{display:flex;flex-direction:column;gap:.75rem;margin-top:2rem}
+.about-link{font-size:.7rem;letter-spacing:.1em;color:var(--muted2);text-decoration:none;display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border:1px solid var(--border);transition:all .2s;cursor:none}
+.about-link::before{content:"→";color:var(--green);transition:transform .2s}
+.about-link:hover{border-color:var(--green);color:var(--green)}
+.about-link:hover::before{transform:translateX(4px)}
+.about-card{background:var(--bg2);border:1px solid var(--border);padding:2rem;margin-bottom:1.5rem}
+.about-card-label{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-bottom:1.2rem}
+.edu-item{padding:1rem 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:110px 1fr;gap:1.5rem;align-items:start}
+.edu-year{font-size:.6rem;letter-spacing:.1em;color:var(--muted);padding-top:.2rem}
+.edu-degree{font-size:.85rem;color:var(--text);margin-bottom:.3rem;font-weight:500}
+.edu-school{font-size:.73rem;color:var(--muted2);font-style:italic}
+.edu-badge{display:inline-block;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;background:rgba(127,255,110,.1);border:1px solid var(--green);color:var(--green);padding:.2rem .6rem;margin-top:.4rem}
+.honor-item{font-size:.78rem;color:var(--muted2);padding:.55rem 0 .55rem 1rem;border-left:2px solid var(--border2);margin-bottom:.5rem;line-height:1.5}
+.honor-item:first-child{border-left-color:var(--green)}
+
+/* PROJECTS */
+.proj-header{padding:4rem 4rem 2rem}
+.proj-featured{display:block;background:var(--bg2);border:1px solid var(--border);border-left:4px solid var(--green);padding:3rem 4rem;text-decoration:none;color:inherit;transition:background .2s;cursor:none}
+.proj-featured:hover{background:var(--bg3)}
+.feat-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:1.5rem}
+.feat-label{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-bottom:.5rem}
+.feat-name{font-family:var(--display);font-size:clamp(2rem,4vw,3rem);letter-spacing:.05em;line-height:1}
+.feat-desc{font-size:.85rem;line-height:1.85;color:var(--muted2);max-width:700px;margin-bottom:2rem}
+.metrics-row{display:flex;gap:3rem;padding:1.5rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:1.5rem;flex-wrap:wrap}
+.met-val{font-family:var(--display);font-size:2rem;color:var(--green);letter-spacing:.05em;line-height:1}
+.met-lbl{font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:.2rem}
+.proj-list{display:flex;flex-direction:column;gap:1px;background:var(--border)}
+.proj-row{display:grid;grid-template-columns:60px 1fr auto;gap:2rem;align-items:center;padding:2rem 4rem;background:var(--bg);border-left:3px solid transparent;transition:all .2s;text-decoration:none;color:inherit;cursor:none}
+.proj-row:hover{background:var(--bg2);border-left-color:var(--green)}
+.proj-idx{font-family:var(--display);font-size:2rem;color:var(--border2);letter-spacing:.05em;transition:color .2s}
+.proj-row:hover .proj-idx{color:var(--green)}
+.proj-name{font-family:var(--display);font-size:1.5rem;letter-spacing:.05em;margin-bottom:.4rem;line-height:1}
+.proj-line{font-family:var(--serif);font-size:.88rem;font-style:italic;color:var(--muted2);margin-bottom:.75rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.proj-meta{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:.75rem}
+.status{font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;padding:.3rem .8rem;border:1px solid;display:inline-block;white-space:nowrap}
+.s-live{border-color:var(--green);color:var(--green)}
+.s-prod{border-color:var(--blue);color:var(--blue)}
+.s-research{border-color:var(--muted2);color:var(--muted2)}
+.proj-arrow{font-size:1.2rem;color:var(--border2);transition:all .2s}
+.proj-row:hover .proj-arrow{color:var(--green);transform:translate(3px,-3px)}
+.wip-section-title{font-family:var(--display);font-size:2rem;letter-spacing:.05em;color:var(--orange);padding:4rem 4rem 0;margin-bottom:.5rem}
+.wip-section-sub{font-size:.75rem;color:var(--muted2);padding:0 4rem 2rem}
+.wip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.wip-card{background:var(--bg2);padding:2.5rem;border-top:3px solid var(--orange);position:relative;overflow:hidden;transition:background .2s}
+.wip-card::before{content:"IN PROGRESS";position:absolute;top:1rem;right:1rem;font-size:.52rem;letter-spacing:.2em;color:var(--orange);border:1px solid var(--orange);padding:.2rem .6rem}
+.wip-card:hover{background:var(--bg3)}
+.wip-num{font-family:var(--display);font-size:4rem;color:var(--border);line-height:1;margin-bottom:1rem}
+.wip-name{font-family:var(--display);font-size:1.4rem;letter-spacing:.05em;line-height:1.1;margin-bottom:1rem}
+.wip-desc{font-size:.78rem;line-height:1.8;color:var(--muted2);margin-bottom:1.5rem}
+.wip-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.5rem}
+.prog-lbl{font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;display:flex;justify-content:space-between}
+.prog-bar{height:2px;background:var(--border)}
+.prog-fill{height:100%;background:var(--orange);transition:width 1s ease}
+
+/* EXPERIENCE */
+.exp-wrap{padding:3rem 4rem 5rem}
+.exp-entry{display:grid;grid-template-columns:200px 1fr;gap:3rem;padding:3rem 0;border-bottom:1px solid var(--border);position:relative}
+.exp-entry::before{content:"";position:absolute;left:196px;top:0;bottom:0;width:1px;background:var(--border)}
+.exp-entry:hover .exp-co{color:var(--green)}
+.exp-period{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+.exp-co{font-family:var(--display);font-size:1.3rem;letter-spacing:.05em;transition:color .2s;line-height:1;margin-bottom:.3rem}
+.exp-loc{font-size:.62rem;color:var(--muted);letter-spacing:.08em}
+.exp-role{font-family:var(--serif);font-size:1.2rem;font-style:italic;color:var(--muted2);margin-bottom:1.2rem}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.5rem}
+.exp-bullets li{font-size:.82rem;line-height:1.75;color:var(--muted2);padding-left:1.5rem;position:relative}
+.exp-bullets li::before{content:"▸";position:absolute;left:0;color:var(--green);font-size:.7rem;top:.15rem}
+.exp-stack{display:flex;flex-wrap:wrap;gap:.4rem}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:3rem}
+.skill-panel{background:var(--bg2);padding:3rem;transition:background .2s}
+.skill-panel:hover{background:var(--bg3)}
+.skill-panel-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.skill-panel-title{font-family:var(--display);font-size:1.5rem;letter-spacing:.05em}
+.skill-items{display:flex;flex-direction:column;gap:.4rem}
+.skill-item{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;background:var(--bg);border:1px solid var(--border);font-size:.78rem;transition:all .15s}
+.skill-item:hover{border-color:var(--green);color:var(--green)}
+.skill-lv{font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;padding:.15rem .5rem;border:1px solid;white-space:nowrap}
+.lv-e{border-color:var(--green);color:var(--green)}
+.lv-a{border-color:var(--blue);color:var(--blue)}
+.lv-i{border-color:var(--muted2);color:var(--muted2)}
+.cert-section{padding:4rem}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.cert-card{background:var(--bg2);border:1px solid var(--border);padding:1.5rem;font-size:.75rem;line-height:1.5;transition:border-color .2s}
+.cert-card:hover{border-color:var(--green)}
+.cert-iss{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:.5rem}
+
+/* CONTACT */
+.contact-wrap{padding:4rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.contact-big{font-family:var(--display);font-size:clamp(3rem,6vw,5rem);letter-spacing:.04em;line-height:.9;margin-bottom:2rem}
+.contact-big em{color:var(--green);font-style:normal}
+.contact-sub{font-size:.82rem;line-height:1.9;color:var(--muted2);max-width:420px;margin-bottom:3rem}
+.channels{display:flex;flex-direction:column;gap:.75rem}
+.channel{display:flex;align-items:center;gap:1.2rem;padding:1.2rem 1.5rem;border:1px solid var(--border);text-decoration:none;color:var(--text);transition:all .2s;cursor:none}
+.channel:hover{border-color:var(--green)}
+.ch-icon{font-size:1rem;width:24px;text-align:center}
+.ch-lbl{font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.ch-val{font-size:.8rem;color:var(--muted2);transition:color .2s}
+.channel:hover .ch-val{color:var(--green)}
+.avail{margin-top:2.5rem;padding:1.5rem;background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--green);font-size:.78rem;line-height:1.6;color:var(--muted2)}
+.avail-dot{display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;margin-right:.5rem;animation:pulse 2s infinite}
+.form-title{font-family:var(--display);font-size:1.8rem;letter-spacing:.05em;margin-bottom:2rem}
+.fl{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.5rem}
+.fi,.ft,.fsel{width:100%;background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:.85rem 1rem;font-family:var(--mono);font-size:.82rem;outline:none;transition:border-color .2s;margin-bottom:1.5rem}
+.fi:focus,.ft:focus,.fsel:focus{border-color:var(--green)}
+.ft{height:130px;resize:none}
+.fsel{appearance:none}
+.fsel option{background:var(--bg2)}
+.fsub{width:100%;background:var(--green);color:#000;border:none;padding:1rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;cursor:none;transition:background .2s}
+.fsub:hover{background:#fff}
+.form-ok{display:none;font-size:.75rem;color:var(--green);padding:1rem;border:1px solid var(--green);text-align:center;letter-spacing:.1em;margin-top:1rem}
+
+/* FOOTER */
+.site-footer{border-top:1px solid var(--border);padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);position:relative;z-index:1}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{color:var(--muted);text-decoration:none;cursor:none;transition:color .2s}
+.footer-links a:hover{color:var(--green)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 1.5rem}
+  .nav-links{display:none}
+  .home-grid{grid-template-columns:1fr}
+  .home-left{padding:3rem 1.5rem;border-right:none;border-bottom:1px solid var(--border)}
+  .home-right{padding:3rem 1.5rem}
+  .about-hero{grid-template-columns:1fr;padding:3rem 1.5rem;gap:2rem}
+  .about-body{grid-template-columns:1fr;padding:2rem 1.5rem}
+  .proj-header{padding:3rem 1.5rem 1rem}
+  .proj-featured{padding:2rem 1.5rem}
+  .proj-row{grid-template-columns:40px 1fr;padding:1.5rem;gap:1rem}
+  .proj-meta{display:none}
+  .wip-section-title{padding:3rem 1.5rem 0}
+  .wip-section-sub{padding:0 1.5rem 1.5rem}
+  .wip-grid{grid-template-columns:1fr}
+  .exp-wrap{padding:2rem 1.5rem 4rem}
+  .exp-entry{grid-template-columns:1fr;gap:1rem}
+  .exp-entry::before{display:none}
+  .skills-grid{grid-template-columns:1fr}
+  .skill-panel{padding:2rem 1.5rem}
+  .cert-section{padding:2rem 1.5rem}
+  .cert-grid{grid-template-columns:1fr 1fr}
+  .contact-wrap{grid-template-columns:1fr;padding:2rem 1.5rem}
+  .site-footer{flex-direction:column;gap:1rem;padding:1.5rem;text-align:center}
+  .metrics-row{gap:1.5rem}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<nav>
+  <a href="#" class="nav-logo" onclick="go('home');return false;">BM<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="go('home');return false;" id="nav-home" class="active">Home</a></li>
+    <li><a href="#" onclick="go('about');return false;" id="nav-about">About</a></li>
+    <li><a href="#" onclick="go('projects');return false;" id="nav-projects">Projects</a></li>
+    <li><a href="#" onclick="go('experience');return false;" id="nav-experience">Experience</a></li>
+    <li><a href="#" onclick="go('skills');return false;" id="nav-skills">Skills</a></li>
+    <li><a href="#" onclick="go('contact');return false;" id="nav-contact">Contact</a></li>
+  </ul>
+  <a href="#" class="nav-hire" onclick="go('contact');return false;">Hire Me &#x2192;</a>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="home-grid">
+    <div class="home-left">
+      <div class="home-eyebrow">Available for work &nbsp;&#183;&nbsp; Karachi, Pakistan</div>
+      <h1 class="home-name"><div>BUSHRA</div><div class="g">MARYAM</div></h1>
+      <p class="home-role">AI &amp; Backend Engineer &nbsp;&#183;&nbsp; LLM Systems &nbsp;&#183;&nbsp; Databricks &nbsp;&#183;&nbsp; Azure</p>
+      <p class="home-desc">I build intelligent systems that work in production &#8212; not just in notebooks. LLM pipelines, evaluation frameworks, Azure backends, and Databricks automation for real clients across Pakistan, USA, and Canada.</p>
+      <div class="home-actions">
+        <a href="#" class="btn btn-fill" onclick="go('projects');return false;">View Projects &#x2192;</a>
+        <a href="#" class="btn btn-outline" onclick="go('contact');return false;">Get In Touch</a>
+      </div>
+    </div>
+    <div class="home-right">
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-n">2<span>+</span></div><div class="stat-l">Years Experience</div></div>
+        <div class="stat-box"><div class="stat-n">12<span>+</span></div><div class="stat-l">Projects Shipped</div></div>
+        <div class="stat-box"><div class="stat-n">3</div><div class="stat-l">Countries Served</div></div>
+        <div class="stat-box"><div class="stat-n" style="font-size:1.9rem">$0.027</div><div class="stat-l">Per 1K LLM Classifications</div></div>
+      </div>
+      <div class="home-skills">
+        <span class="tag lit">LLM Engineering</span>
+        <span class="tag lit">Databricks</span>
+        <span class="tag lit">MLflow</span>
+        <span class="tag lit">DSPy</span>
+        <span class="tag">Azure B2C</span>
+        <span class="tag">.NET Backend</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">RAG</span>
+        <span class="tag">Python</span>
+        <span class="tag">Docker</span>
+        <span class="tag">PySpark</span>
+        <span class="tag">Delta Lake</span>
+      </div>
+    </div>
+  </div>
+  <div class="ticker">
+    <span class="ticker-inner">LLM Engineering &nbsp;&#183;&nbsp; Databricks &nbsp;&#183;&nbsp; MLflow Evaluation &nbsp;&#183;&nbsp; Azure B2C &nbsp;&#183;&nbsp; FastAPI &nbsp;&#183;&nbsp; .NET Backend &nbsp;&#183;&nbsp; RAG Pipelines &nbsp;&#183;&nbsp; DSPy &nbsp;&#183;&nbsp; PySpark &nbsp;&#183;&nbsp; Delta Lake &nbsp;&#183;&nbsp; Docker &nbsp;&#183;&nbsp; OpenAI &nbsp;&#183;&nbsp; Gemini &nbsp;&#183;&nbsp; Claude API &nbsp;&#183;&nbsp; Whisper ASR &nbsp;&#183;&nbsp; Voice Cloning &nbsp;&#183;&nbsp; Medical Imaging AI &nbsp;&#183;&nbsp; LLM Engineering &nbsp;&#183;&nbsp; Databricks &nbsp;&#183;&nbsp; MLflow Evaluation &nbsp;&#183;&nbsp; Azure B2C &nbsp;&#183;&nbsp; FastAPI &nbsp;&#183;&nbsp; .NET Backend &nbsp;&#183;&nbsp; RAG Pipelines &nbsp;&#183;&nbsp; DSPy &nbsp;&#183;&nbsp; PySpark &nbsp;&#183;&nbsp; Delta Lake &nbsp;&#183;&nbsp; Docker &nbsp;&#183;&nbsp; OpenAI &nbsp;&#183;&nbsp; Gemini &nbsp;&#183;&nbsp; Claude API &nbsp;&#183;&nbsp; Whisper ASR &nbsp;&#183;&nbsp; Voice Cloning &nbsp;&#183;&nbsp; Medical Imaging AI &nbsp;&#183;&nbsp;</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div>
+      <div class="section-label">About Me</div>
+      <h1 class="page-title">BUILDING<br>THINGS THAT<br><em>MATTER.</em></h1>
+    </div>
+    <div>
+      <p class="about-para">I&#8217;m an <strong>Application and AI Engineer</strong> at NextGENi, building systems at the intersection of production software and machine learning &#8212; LLM-powered automation, enterprise Azure backends, and scalable Databricks pipelines.</p>
+      <p class="about-para">Before NextGENi, I conducted <em>NSF-supported research</em> at Worcester Polytechnic Institute as part of the Sister2Sister Exchange Program &#8212; building EEG-based ML pipelines and RL agents. That foundation shapes how I approach every engineering problem: rigorously, with the data first.</p>
+      <div class="about-links">
+        <a href="mailto:bushramaryam411@gmail.com" class="about-link">bushramaryam411@gmail.com</a>
+        <a href="https://www.linkedin.com/in/bushramaryam" target="_blank" class="about-link">LinkedIn Profile</a>
+        <a href="https://github.com/bushramaryam" target="_blank" class="about-link">GitHub Portfolio</a>
+        <a href="#" class="about-link" onclick="return false;">Download CV</a>
+      </div>
+    </div>
+  </div>
+  <div class="about-body">
+    <div>
+      <p class="about-para">Alongside my full-time role, I take on <strong>freelance AI consulting engagements</strong> &#8212; building a Databricks LLM evaluation framework for a Canadian startup, and an Azure B2C production authentication system that went from POC to live deployment.</p>
+      <p class="about-para">I&#8217;m currently building three self-directed research projects: a <em>Scholarship Assistant</em> using LLM + RAG to help students close the gap between their profiles and past scholarship winners; a <em>Voice Style Converter</em> for pitch and timbre transformation; and a <em>Diabetic Wound Detection</em> system staging severity across four levels with treatment recommendations.</p>
+      <p class="about-para">I also mentor <strong>women in STEM</strong> and teach coding &#8212; because access to opportunity matters as much as technical skill.</p>
+    </div>
+    <div>
+      <div class="about-card">
+        <div class="about-card-label">Education</div>
+        <div class="edu-item"><div class="edu-year">2019&#8211;2023</div><div><div class="edu-degree">BSc Computer Science &amp; IT</div><div class="edu-school">NED University of Engineering &amp; Technology</div></div></div>
+        <div class="edu-item"><div class="edu-year">2022</div><div><div class="edu-degree">Summer Research &nbsp;&#183;&nbsp; Data Science</div><div class="edu-school">Worcester Polytechnic Institute, USA</div><span class="edu-badge">NSF-Supported</span></div></div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-label">Honors &amp; Recognition</div>
+        <div class="honor-item">NTS Recognition &#8212; Outstanding Contribution: LLM Use Case Innovation</div>
+        <div class="honor-item">AWS Machine Learning Foundations Certified</div>
+        <div class="honor-item">Google Data Foundations Certified</div>
+        <div class="honor-item">Certificate of Academic &amp; Co-curricular Excellence</div>
+        <div class="honor-item">Sister2Sister Exchange Program Alumna &#8212; Selected Pakistan-wide</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="page" id="page-projects">
+  <div class="proj-header">
+    <div class="section-label">Work</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end">
+      <h1 class="page-title">PROJECTS<br>&amp; <em>BUILDS.</em></h1>
+      <p style="font-size:.85rem;line-height:1.9;color:var(--muted2)">Production systems, research tools, and client work spanning LLM engineering, backend development, medical imaging, and audio AI. Three projects are actively in development.</p>
+    </div>
+  </div>
+
+  <a href="#" class="proj-featured" onclick="return false;">
+    <div class="feat-top">
+      <div><div class="feat-label">01 &nbsp;&#183;&nbsp; Featured Project</div><div class="feat-name">LLM LICENSE PLATE<br>MODERATION SYSTEM</div></div>
+      <span class="status s-live">Live Demo &#x2197;</span>
+    </div>
+    <p class="feat-desc">End-to-end GPT-powered pipeline classifying 1,000+ license plates across 7 violation categories including hate speech, sexual content, drug references, and political content. Systematic batch optimization across 9 configurations (100&#8211;900 plates/batch) with full MLflow experiment tracking on Databricks. NLI-based contradiction detection validates consistency across 15 languages with demographic bias analysis using Cohen&#8217;s Kappa.</p>
+    <div class="metrics-row">
+      <div><div class="met-val">10.2</div><div class="met-lbl">Plates / second</div></div>
+      <div><div class="met-val">$0.027</div><div class="met-lbl">Per 1,000 plates</div></div>
+      <div><div class="met-val">15</div><div class="met-lbl">Languages analyzed</div></div>
+      <div><div class="met-val">0</div><div class="met-lbl">Errors across all runs</div></div>
+      <div><div class="met-val">9</div><div class="met-lbl">Batch configs tested</div></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem"><span class="tag lit">OpenAI GPT</span><span class="tag">MLflow</span><span class="tag">Databricks</span><span class="tag">NLI</span><span class="tag">Batch Optimization</span><span class="tag">Python</span></div>
+  </a>
+
+  <div class="proj-list">
+    <a href="#" class="proj-row" onclick="return false;">
+      <div class="proj-idx">02</div>
+      <div><div class="proj-name">UNIVERSAL LLM OBSERVABILITY FRAMEWORK</div><div class="proj-line">Auto-logging every OpenAI, Gemini &amp; Claude call into MLflow &#8212; zero code changes required</div><div class="proj-tags"><span class="tag">MLflow 3.x</span><span class="tag">DSPy</span><span class="tag">FAISS</span><span class="tag">RAG</span><span class="tag">28K docs</span></div></div>
+      <div class="proj-meta"><span class="status s-live">Live</span><span class="proj-arrow">&#x2197;</span></div>
+    </a>
+    <a href="#" class="proj-row" onclick="return false;">
+      <div class="proj-idx">03</div>
+      <div><div class="proj-name">NATURAL LANGUAGE SQL ASSISTANT</div><div class="proj-line">Plain English &#x2192; SQL for GLS logistics databases. Non-technical teams query live shipment data</div><div class="proj-tags"><span class="tag">LLM</span><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">Azure</span><span class="tag">.NET</span></div></div>
+      <div class="proj-meta"><span class="status s-live">Live</span><span class="proj-arrow">&#x2197;</span></div>
+    </a>
+    <a href="#" class="proj-row" onclick="return false;">
+      <div class="proj-idx">04</div>
+      <div><div class="proj-name">AZURE B2C AUTHENTICATION &#8212; POC TO PRODUCTION</div><div class="proj-line">GLS Customer Portal IAM &#8212; resolved auth issues, API tokenization, Google Address Validation</div><div class="proj-tags"><span class="tag">Azure B2C</span><span class="tag">.NET</span><span class="tag">Azure DevOps</span><span class="tag">CI/CD</span></div></div>
+      <div class="proj-meta"><span class="status s-prod">Production</span><span class="proj-arrow">&#x2197;</span></div>
+    </a>
+    <a href="#" class="proj-row" onclick="return false;">
+      <div class="proj-idx">05</div>
+      <div><div class="proj-name">RAG DOCUMENT INGESTION PIPELINE</div><div class="proj-line">PySpark pipeline &#8212; HTML, PDF, DOCX &#x2192; Delta Lake with content hashing for incremental RAG</div><div class="proj-tags"><span class="tag">PySpark</span><span class="tag">Delta Lake</span><span class="tag">Databricks</span><span class="tag">RAG</span></div></div>
+      <div class="proj-meta"><span class="status s-live">Live</span><span class="proj-arrow">&#x2197;</span></div>
+    </a>
+    <a href="#" class="proj-row" onclick="return false;">
+      <div class="proj-idx">06</div>
+      <div><div class="proj-name">RETINAL DISEASE CLASSIFIER</div><div class="proj-line">SVM classifier for AMD / DME / Normal OCT scans &#8212; 3,231 images, GridSearchCV optimized</div><div class="proj-tags"><span class="tag">scikit-learn</span><span class="tag">OpenCV</span><span class="tag">Medical Imaging</span></div></div>
+      <div class="proj-meta"><span class="status s-research">Research</span><span class="proj-arrow">&#x2197;</span></div>
+    </a>
+    <a href="#" class="proj-row" onclick="return false;">
+      <div class="proj-idx">07</div>
+      <div><div class="proj-name">VOICE CLONE &amp; WHISPER ASR PIPELINE</div><div class="proj-line">XTTS v2 multilingual voice cloning + Whisper transcription with automatic language detection</div><div class="proj-tags"><span class="tag">Coqui TTS</span><span class="tag">Whisper</span><span class="tag">PyTorch</span><span class="tag">16+ languages</span></div></div>
+      <div class="proj-meta"><span class="status s-research">Research</span><span class="proj-arrow">&#x2197;</span></div>
+    </a>
+  </div>
+
+  <div class="wip-section-title">IN PROGRESS</div>
+  <div class="wip-section-sub">Three self-directed research projects currently in active development.</div>
+  <div class="wip-grid">
+    <div class="wip-card">
+      <div class="wip-num">01</div>
+      <div class="wip-name">SCHOLARSHIP ASSISTANT</div>
+      <div class="wip-desc">LLM + RAG system helping students win scholarships. Upload your CV &#8212; the system retrieves past winner profiles, identifies exact gaps between your profile and theirs, then auto-drafts personalized outreach emails to scholarship committees and alumni mentors for review and guidance.</div>
+      <div class="wip-tags"><span class="tag">LLM</span><span class="tag">RAG</span><span class="tag">Profile Matching</span><span class="tag">NLP</span><span class="tag">Email Drafting</span></div>
+      <div class="prog-lbl"><span>Development Progress</span><span>40%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="prog1" style="width:0%"></div></div>
+    </div>
+    <div class="wip-card">
+      <div class="wip-num">02</div>
+      <div class="wip-name">VOICE STYLE CONVERTER</div>
+      <div class="wip-desc">Voice-to-voice pitch and timbre transformation pipeline. Record or upload any audio &#8212; the system converts your voice into a target speaker&#8217;s style by transforming pitch, tone, and vocal characteristics using retrieval-based voice conversion (RVC). Maintains speech clarity while transforming vocal identity.</div>
+      <div class="wip-tags"><span class="tag">RVC</span><span class="tag">Audio ML</span><span class="tag">PyTorch</span><span class="tag">Voice Conversion</span><span class="tag">Signal Processing</span></div>
+      <div class="prog-lbl"><span>Development Progress</span><span>25%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="prog2" style="width:0%"></div></div>
+    </div>
+    <div class="wip-card">
+      <div class="wip-num">03</div>
+      <div class="wip-name">DIABETIC WOUND DETECTION</div>
+      <div class="wip-desc">Medical imaging AI for diabetic foot ulcer assessment. Classifies wound severity across four stages &#8212; Mild, Moderate, Severe, and Critical &#8212; from clinical photographs using deep learning. Goes beyond detection: generates structured treatment recommendations and clinical next-steps for each severity level.</div>
+      <div class="wip-tags"><span class="tag">Medical Imaging</span><span class="tag">DFUC Dataset</span><span class="tag">CNN</span><span class="tag">Severity Staging</span><span class="tag">Clinical AI</span></div>
+      <div class="prog-lbl"><span>Development Progress</span><span>20%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="prog3" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div style="height:5rem"></div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="page" id="page-experience">
+  <div style="padding:4rem 4rem 0">
+    <div class="section-label">Career</div>
+    <h1 class="page-title">EXPERIENCE<br>&amp; <em>WORK.</em></h1>
+  </div>
+  <div class="exp-wrap">
+    <div class="exp-entry">
+      <div><div class="exp-period">Dec 2023 &#8212; Present</div><div class="exp-co">NextGENi</div><div class="exp-loc">Karachi, Pakistan</div></div>
+      <div>
+        <div class="exp-role">Application Engineer</div>
+        <ul class="exp-bullets">
+          <li>Led Azure B2C Customer Portal authentication from POC to full production &#8212; resolved IAM issues, enabled API tokenization, integrated Google Address Validation</li>
+          <li>Integrated LLM-based assistants for GLS courier automating shipment tracking, route planning, and workflow processes via dockerized FastAPI endpoints</li>
+          <li>Built scalable .NET applications using Repository&#8211;Service&#8211;Controller architecture with complex MS SQL stored procedures and database optimization</li>
+          <li>Managed Azure DevOps CI/CD pipelines including release management, automated testing, and code reviews</li>
+          <li>Contributed to international API development projects for cross-system data exchange</li>
+        </ul>
+        <div class="exp-stack"><span class="tag">Azure B2C</span><span class="tag">.NET</span><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">LLM</span><span class="tag">Azure DevOps</span><span class="tag">MS SQL</span></div>
+      </div>
+    </div>
+    <div class="exp-entry">
+      <div><div class="exp-period">Oct 2023 &#8212; Present</div><div class="exp-co">Freelance</div><div class="exp-loc">Remote &#183; CA / USA</div></div>
+      <div>
+        <div class="exp-role">AI &amp; Backend Consultant</div>
+        <ul class="exp-bullets">
+          <li>Engineered Databricks LLM evaluation framework with custom metrics tracking accuracy, latency, and cost for a Canadian startup&#8217;s production deployments</li>
+          <li>Built a natural language SQL assistant enabling non-technical logistics teams to query complex shipment databases in plain English</li>
+          <li>Provided architecture guidance and advanced engineering support for USA-based technical teams</li>
+        </ul>
+        <div class="exp-stack"><span class="tag">Databricks</span><span class="tag">MLflow</span><span class="tag">DSPy</span><span class="tag">SQL</span><span class="tag">Python</span></div>
+      </div>
+    </div>
+    <div class="exp-entry">
+      <div><div class="exp-period">Dec 2024 &#8212; Feb 2025</div><div class="exp-co">Imagineers</div><div class="exp-loc">Karachi, Pakistan</div></div>
+      <div>
+        <div class="exp-role">Coding Teacher &amp; Content Creator</div>
+        <ul class="exp-bullets">
+          <li>Designed and delivered coding curriculum, creating engaging technical content for students</li>
+          <li>Mentored students through programming fundamentals and project-based learning</li>
+        </ul>
+        <div class="exp-stack"><span class="tag">Teaching</span><span class="tag">Curriculum Design</span><span class="tag">Mentorship</span></div>
+      </div>
+    </div>
+    <div class="exp-entry">
+      <div><div class="exp-period">Jun 2022 &#8212; Aug 2022</div><div class="exp-co">WPI</div><div class="exp-loc">Worcester, MA &#183; USA</div></div>
+      <div>
+        <div class="exp-role">Summer Research Assistant</div>
+        <ul class="exp-bullets">
+          <li>Developed &#8220;Brain Breaks Recommender&#8221; &#8212; EEG-based ML pipeline classifying cognitive states with 75&#8211;80% accuracy using Muse devices</li>
+          <li>Applied Random Forest and KNN on Alpha/Beta brainwave features; built Q-Learning RL agent for adaptive recommendations</li>
+          <li>NSF-supported research presented via poster &#8212; selected from applicants across Pakistan through Sister2Sister Exchange Program</li>
+        </ul>
+        <div class="exp-stack"><span class="tag">EEG</span><span class="tag">scikit-learn</span><span class="tag">RL</span><span class="tag">Python</span><span class="tag">NSF-Funded</span></div>
+      </div>
+    </div>
+    <div class="exp-entry">
+      <div><div class="exp-period">Sep 2022 &#8212; Nov 2022</div><div class="exp-co">Securiti</div><div class="exp-loc">Pakistan &#183; Remote</div></div>
+      <div>
+        <div class="exp-role">Data Science Intern</div>
+        <ul class="exp-bullets">
+          <li>Hands-on experience in data extraction, analytics, and collaboration with the core Data Science team</li>
+          <li>Completed QA rotation &#8212; software testing, issue documentation, and customer issue follow-up</li>
+        </ul>
+        <div class="exp-stack"><span class="tag">Data Science</span><span class="tag">Java</span><span class="tag">QA Testing</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="page" id="page-skills">
+  <div style="padding:4rem 4rem 0">
+    <div class="section-label">Capabilities</div>
+    <h1 class="page-title">SKILLS &amp;<br><em>STACK.</em></h1>
+  </div>
+  <div style="padding:0 4rem">
+    <div class="skills-grid">
+      <div class="skill-panel">
+        <div class="skill-panel-hd"><div class="skill-panel-title">AI / LLM</div><span style="font-size:1.4rem">&#129302;</span></div>
+        <div class="skill-items">
+          <div class="skill-item">LLM Prompt Engineering <span class="skill-lv lv-e">Expert</span></div>
+          <div class="skill-item">MLflow Evaluation Frameworks <span class="skill-lv lv-e">Expert</span></div>
+          <div class="skill-item">RAG Pipeline Design <span class="skill-lv lv-e">Expert</span></div>
+          <div class="skill-item">OpenAI / Gemini / Claude APIs <span class="skill-lv lv-e">Expert</span></div>
+          <div class="skill-item">DSPy Framework <span class="skill-lv lv-a">Advanced</span></div>
+          <div class="skill-item">LangChain <span class="skill-lv lv-a">Advanced</span></div>
+          <div class="skill-item">FAISS Vector Search <span class="skill-lv lv-a">Advanced</span></div>
+          <div class="skill-item">NLI / Zero-shot Classification <span class="skill-lv lv-a">Advanced</span></div>
+        </div>
+      </div>
+      <div class="skill-panel">
+        <div class="skill-panel-hd"><div class="skill-panel-title">Backend</div><span style="font-size:1.4rem">&#9881;&#65039;</span></div>
+        <div class="skill-items">
+          <div class="skill-item">Python <span class="skill-lv lv-e">Expert</span></div>
+          <div class="skill-item">FastAPI <span class="skill-lv lv-e">Expert</span></div>
+          <div class="skill-item">REST API Design <span class="skill-lv lv-e">Expert</span></div>
+          <div class="skill-item">.NET / C# <span class="skill-lv lv-a">Advanced</span></div>
+          <div class="skill-item">Docker <span class="skill-lv lv-a">Advanced</span></div>
+          <div class="skill-item">MS SQL / Stored Procedures <span class="skill-lv lv-a">Advanced</span></div>
+          <div class="skill-item">Repository&#8211;Service Pattern <span class="skill-lv lv-a">Advanced</span></div>
+          <div class="skill-item">Redis &#183; MongoDB <span class="skill-lv lv-i">Intermediate</span></div>
+        </div>
+      </div>
+      <div class="skill-panel">
+        <div class="skill-panel-hd"><div class="skill-panel-title">Cloud / Data</div><span style="font-size:1.4rem">&#9729;&#65039;</span></div>
+        <div class="skill-items">
+          <div class="skill-item">Databricks <span class="skill-lv lv-e">Expert</span></div>
+          <div class="skill-item">Azure B2C / DevOps <span class="skill-lv lv-a">Advanced</span></div>
+          <div class="skill-item">Delta Lake <span class="skill-lv lv-a">Advanced</span></div>
+          <div class="skill-item">Apache Spark / PySpark <span class="skill-lv lv-a">Advanced</span></div>
+          <div class="skill-item">CI/CD Pipelines <span class="skill-lv lv-a">Advanced</span></div>
+          <div class="skill-item">Azure Pipelines <span class="skill-lv lv-a">Advanced</span></div>
+          <div class="skill-item">Google Cloud APIs <span class="skill-lv lv-i">Intermediate</span></div>
+        </div>
+      </div>
+      <div class="skill-panel">
+        <div class="skill-panel-hd"><div class="skill-panel-title">ML / Research</div><span style="font-size:1.4rem">&#128300;</span></div>
+        <div class="skill-items">
+          <div class="skill-item">scikit-learn / SVM <span class="skill-lv lv-a">Advanced</span></div>
+          <div class="skill-item">OpenCV / Computer Vision <span class="skill-lv lv-a">Advanced</span></div>
+          <div class="skill-item">OpenAI Whisper (ASR) <span class="skill-lv lv-a">Advanced</span></div>
+          <div class="skill-item">Coqui TTS / XTTS v2 <span class="skill-lv lv-a">Advanced</span></div>
+          <div class="skill-item">EEG Signal Processing <span class="skill-lv lv-i">Intermediate</span></div>
+          <div class="skill-item">Reinforcement Learning <span class="skill-lv lv-i">Intermediate</span></div>
+          <div class="skill-item">Selenium / Web Scraping <span class="skill-lv lv-a">Advanced</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cert-section">
+    <div class="section-label">Certifications</div>
+    <div class="cert-grid">
+      <div class="cert-card"><div class="cert-iss">Amazon Web Services</div>AWS Machine Learning Foundations</div>
+      <div class="cert-card"><div class="cert-iss">Google</div>Foundations: Data, Data Everywhere</div>
+      <div class="cert-card"><div class="cert-iss">NVIDIA</div>Getting Started with AI on Jetson Nano</div>
+      <div class="cert-card"><div class="cert-iss">deeplearning.ai</div>Deep Learning Specialization</div>
+      <div class="cert-card"><div class="cert-iss">Harvard Online</div>Exercising Leadership: Foundational Principles</div>
+      <div class="cert-card"><div class="cert-iss">NTS Pakistan</div>Recognition &#8212; LLM Use Case Innovation Initiative</div>
+    </div>
+  </div>
+  <div style="height:3rem"></div>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <div class="contact-wrap">
+    <div>
+      <div class="section-label">Get In Touch</div>
+      <h1 class="contact-big">LET&#8217;S<br>BUILD<br><em>SOMETHING.</em></h1>
+      <p class="contact-sub">Open to AI/ML engineering roles, backend contracts, freelance AI consulting, and research collaborations. Based in Karachi &#8212; working remotely worldwide.</p>
+      <div class="channels">
+        <a href="mailto:bushramaryam411@gmail.com" class="channel">
+          <span class="ch-icon">&#x2709;</span>
+          <div><div class="ch-lbl">Email</div><div class="ch-val">bushramaryam411@gmail.com</div></div>
+        </a>
+        <a href="https://www.linkedin.com/in/bushramaryam" target="_blank" class="channel">
+          <span class="ch-icon">in</span>
+          <div><div class="ch-lbl">LinkedIn</div><div class="ch-val">linkedin.com/in/bushramaryam</div></div>
+        </a>
+        <a href="https://github.com/bushramaryam" target="_blank" class="channel">
+          <span class="ch-icon">&#x2387;</span>
+          <div><div class="ch-lbl">GitHub</div><div class="ch-val">github.com/bushramaryam</div></div>
+        </a>
+        <a href="tel:+923181094756" class="channel">
+          <span class="ch-icon">&#x260E;</span>
+          <div><div class="ch-lbl">Phone / WhatsApp</div><div class="ch-val">+92 318 1094756</div></div>
+        </a>
+      </div>
+      <div class="avail"><span class="avail-dot"></span><strong style="color:var(--text)">Currently available</strong> for freelance AI projects, consulting engagements, and full-time remote roles. Response time: within 24 hours.</div>
+    </div>
+    <div>
+      <div class="form-title">SEND A MESSAGE</div>
+      <label class="fl">Your Name</label>
+      <input type="text" class="fi" id="fn" placeholder="Jane Smith">
+      <label class="fl">Email Address</label>
+      <input type="email" class="fi" id="fe" placeholder="jane@company.com">
+      <label class="fl">Enquiry Type</label>
+      <select class="fsel" id="ft">
+        <option value="">Select a type...</option>
+        <option>Freelance AI Project</option>
+        <option>Full-time Role</option>
+        <option>Research Collaboration</option>
+        <option>Consulting</option>
+        <option>Other</option>
+      </select>
+      <label class="fl">Message</label>
+      <textarea class="ft" id="fm" placeholder="Tell me about your project, role, or idea..."></textarea>
+      <button class="fsub" onclick="submitForm()">SEND MESSAGE &#x2192;</button>
+      <div class="form-ok" id="form-ok">&#x2713; MESSAGE SENT &#8212; I&#8217;ll respond within 24 hours.</div>
+    </div>
+  </div>
+  <div style="height:3rem"></div>
+</div>
+
+<footer class="site-footer">
+  <div>&#169; 2025 Bushra Maryam &nbsp;&#183;&nbsp; AI &amp; Backend Engineer &nbsp;&#183;&nbsp; Karachi, Pakistan</div>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/bushramaryam" target="_blank">LinkedIn</a>
+    <a href="https://github.com/bushramaryam" target="_blank">GitHub</a>
+    <a href="mailto:bushramaryam411@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById("cur"),ring=document.getElementById("cur-ring");
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+"px";cur.style.top=my+"px"});
+(function a(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+"px";ring.style.top=ry+"px";ring.style.transform="translate(-50%,-50%)";cur.style.transform="translate(-50%,-50%)";requestAnimationFrame(a)})();
+document.querySelectorAll("a,button,.skill-item,.stat-box,.wip-card,.proj-row,.channel,.tag").forEach(el=>{
+  el.addEventListener("mouseenter",()=>{ring.style.width="52px";ring.style.height="52px"});
+  el.addEventListener("mouseleave",()=>{ring.style.width="36px";ring.style.height="36px"});
+});
+
+// Page routing
+function go(name){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".nav-links a").forEach(a=>a.classList.remove("active"));
+  const pg=document.getElementById("page-"+name);
+  const nv=document.getElementById("nav-"+name);
+  if(pg)pg.classList.add("active");
+  if(nv)nv.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(name==="projects"){
+    setTimeout(()=>{
+      const targets=[["prog1","40%"],["prog2","25%"],["prog3","20%"]];
+      targets.forEach(([id,w])=>{const el=document.getElementById(id);if(el){el.style.width="0%";setTimeout(()=>{el.style.width=w},200)}});
+    },350);
+  }
+}
+
+// Active nav on load
+document.getElementById("nav-home").classList.add("active");
+
+// Ticker pause
+const ti=document.querySelector(".ticker-inner");
+if(ti){
+  ti.parentElement.addEventListener("mouseenter",()=>ti.style.animationPlayState="paused");
+  ti.parentElement.addEventListener("mouseleave",()=>ti.style.animationPlayState="running");
+}
+
+// Form
+function submitForm(){
+  const n=document.getElementById("fn").value.trim();
+  const e=document.getElementById("fe").value.trim();
+  if(!n||!e){alert("Please fill in your name and email.");return;}
+  document.querySelector(".fsub").style.display="none";
+  document.getElementById("form-ok").style.display="block";
+}
+</script>
+</body>
+</html>
